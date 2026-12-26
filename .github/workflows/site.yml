@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write  # 인용한 판을 site-archive 브랜치에 저장한다
   pages: write
   id-token: write
 concurrency:
@@ -16,3 +16,4 @@ jobs:
     uses: Easy-H/research-site-kit/.github/workflows/build.yml@main
     with:
       feedback_endpoint: https://research-site-relay.revulet.workers.dev
+      archive_versions: true  # 인용한 시점의 페이지를 v/<커밋>/에 보관한다
