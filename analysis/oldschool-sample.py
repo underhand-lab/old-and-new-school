@@ -1,5 +1,5 @@
 """[올드스쿨과 뉴스쿨] 축소 표집(한미 각 20건, 5년 구간마다 10건)의 한국 쪽 선별·표집과 본문 발췌.
-입력: work/oldschool/kr-candidates.csv(fetch/fetch-oldschool-news.py). 출력: work/oldschool/kr-sample.csv(표집 기사와 '올드' 언급 주변 본문).
+입력: work/oldschool/kr-candidates.csv(네이버 뉴스 검색의 기사 후보. 원본과 수집 스크립트는 공개하지 않는다). 출력: work/oldschool/kr-sample.csv(표집 기사와 '올드' 언급 주변 본문).
 - 선별(사람이 정한 값, 아래 SCREEN): 올드스쿨 꼬리표가 KBO의 감독·코치·구단·선수·리그에 붙은 기사만 쓴다.
   한국 매체의 MLB 기사, 다른 종목, 야구와 무관한 기사(라디오 '김창렬의 올드스쿨' 등)는 뺀다.
 - 사건 묶기: 같은 대상·같은 계기의 보도(예: 김경문 취임 기자회견 기사 여러 건)는 가장 이른 기사 하나로 묶는다. 칼럼은 따로 센다.

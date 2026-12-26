@@ -34,15 +34,12 @@ cd analysis
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
-- 내려받은 원본과 표집 결과는 `analysis/work/`(git 제외)에 쌓인다. 기사 본문 발췌는 저장소에 올리지 않는다. 다른 곳을 쓰려면 `ANALYSIS_WORK` 환경 변수로 경로를 준다.
+- 내려받은 원본과 표집 결과는 `analysis/work/`(git 제외)에 쌓인다. 기사 본문 발췌는 저장소에 올리지 않는다. KBO 기록실 자료와 네이버 뉴스 검색 결과는 원본과 수집 스크립트를 공개하지 않고, 그것으로 만든 표만 `data/`에 둔다. 다른 곳을 쓰려면 `ANALYSIS_WORK` 환경 변수로 경로를 준다.
 
 | 스크립트 | 하는 일 | 필요한 원본 |
 | --- | --- | --- |
-| `fetch/fetch-oldschool-news.py` | 네이버 뉴스 검색에서 중립 검색어의 기사 후보(제목, 매체, 날짜, 발췌, 링크) → `work/oldschool/kr-candidates.csv` | 없음 |
-| `oldschool-sample.py` | 한국 쪽 선별·표집과 본문 발췌 → `work/oldschool/kr-sample.csv` | 위 후보 |
+| `oldschool-sample.py` | 한국 쪽 선별·표집과 본문 발췌 → `work/oldschool/kr-sample.csv` | 네이버 뉴스 검색의 기사 후보 `work/oldschool/kr-candidates.csv`(비공개) |
 | `oldschool-us.py` | 미국 쪽 후보의 본문 발췌와 표집 → `work/oldschool/us-sample.csv` | 없음(후보 목록이 스크립트 안에 있다) |
 | `fetch/fetch-lahman.py` | Lahman Pitching·Teams 등 | 없음 |
 | `mlb-pitching-eras.py` | MLB 시대별 선발 비중, 완투율, 구원 집중도 | Lahman |
-| `fetch/fetch-kbo-pitchers.py 1982 2026` | KBO 공식 기록실의 시즌·팀별 투수 기록 → `work/kbo-pitchers/` | 없음 |
-| `fetch/fetch-kbo-games.py 2001 2026` | KBO 정규시즌 경기 결과 → `work/kbo-regular-season-games-2001-2026.csv` | 없음 |
-| `kbo-pitching-eras.py` | KBO 시대별 완투율, 등판 투수 수, 고이닝 투수, 구원 혹사 | KBO 투수 기록, 경기 결과, Lahman |
+| `kbo-pitching-eras.py` | KBO 시대별 완투율, 등판 투수 수, 고이닝 투수, 구원 혹사 → `data/pitching-eras-yearly.csv` | KBO 기록실의 시즌·팀별 투수 기록 `work/kbo-pitchers/`와 정규시즌 경기 결과(비공개), Lahman |
