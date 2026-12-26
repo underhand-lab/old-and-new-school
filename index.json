@@ -29,6 +29,12 @@
    "date": "2026-12-26",
    "digest": "3f33047e784bff67f8d03e0d4ad9fa9c0769ece06b5dd34f2751422b2bf02aff",
    "version": "4cf9627af9"
+  },
+  {
+   "commit": "fb8191488215c503ce7084767f032a379d7ee819",
+   "date": "2026-12-27",
+   "digest": "1e06ed7f4509b9854871d6c0c2ecc66c8605d9d6edf60e6bb6d7d57c8f24e76d",
+   "version": "fb81914882"
   }
  ],
  "readme": [
