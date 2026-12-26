@@ -5,6 +5,12 @@
    "date": "2026-12-26",
    "digest": "b0434f9642e1ca7801313126d60f930970ad71b170b20c74950991e616926d22",
    "version": "4cf9627af9"
+  },
+  {
+   "commit": "6be0a477b2007dbb919c1dcb270ec8fcb6cb00da",
+   "date": "2026-12-27",
+   "digest": "415d47858301e7491c1096479c94a3d826a67f35060a34af9c7827ec913e7790",
+   "version": "6be0a477b2"
   }
  ],
  "history/올드스쿨과-뉴스쿨의-역사": [
@@ -13,6 +19,12 @@
    "date": "2026-12-26",
    "digest": "55137eaa20ae51317a9f483eb6cba01b89659f0ae1251bcc4caac990687bfef8",
    "version": "4cf9627af9"
+  },
+  {
+   "commit": "6be0a477b2007dbb919c1dcb270ec8fcb6cb00da",
+   "date": "2026-12-27",
+   "digest": "c53f613487fe0f5ba803befc9ccaff73103073c775d7a2835e4fd5cfbd04de02",
+   "version": "6be0a477b2"
   }
  ],
  "history/올드스쿨과-뉴스쿨의-역사-연구-자료": [
@@ -69,6 +81,12 @@
    "date": "2026-12-26",
    "digest": "bd2028104b11897398c083575b3ba02ee6cca08e876e23d9424c6846693df324",
    "version": "4cf9627af9"
+  },
+  {
+   "commit": "6be0a477b2007dbb919c1dcb270ec8fcb6cb00da",
+   "date": "2026-12-27",
+   "digest": "e14e918b0cbb5b7f5ca72a323d891475d05aefa0efe6a407b53c2756ae909cd2",
+   "version": "6be0a477b2"
   }
  ],
  "relativity/올드스쿨과-뉴스쿨의-상대성-검증-설계": [
@@ -77,6 +95,12 @@
    "date": "2026-12-26",
    "digest": "7623721a7df388a837cbe084ccc6610e6a6b251b36db3dd53ca0a66c66fc1419",
    "version": "4cf9627af9"
+  },
+  {
+   "commit": "6be0a477b2007dbb919c1dcb270ec8fcb6cb00da",
+   "date": "2026-12-27",
+   "digest": "835a41c1c07f3755d8b0a6f28ec4e842a07accee32b1dd61d1039bddf98c0910",
+   "version": "6be0a477b2"
   }
  ],
  "relativity/올드스쿨과-뉴스쿨의-상대성-담론-표집": [
@@ -85,6 +109,12 @@
    "date": "2026-12-26",
    "digest": "b4d58ff86ac2d96ec7817216d7e7b1bba8e8e5ee615beaa0a545e687dd651e9b",
    "version": "4cf9627af9"
+  },
+  {
+   "commit": "6be0a477b2007dbb919c1dcb270ec8fcb6cb00da",
+   "date": "2026-12-27",
+   "digest": "e2461c955245a3cada9f46c724c7d9fc8a6c798c8bcfdfc0962c4ed4f5ff029d",
+   "version": "6be0a477b2"
   }
  ],
  "relativity/올드스쿨과-뉴스쿨의-상대성-분석-틀": [
@@ -93,6 +123,12 @@
    "date": "2026-12-26",
    "digest": "e3b19a5b3a1bb9858c2cef4d800411197a777894ce12901f0554579ecd3902bb",
    "version": "4cf9627af9"
+  },
+  {
+   "commit": "6be0a477b2007dbb919c1dcb270ec8fcb6cb00da",
+   "date": "2026-12-27",
+   "digest": "7bc0a8d1a4b30a4ed2940949d6256210fa56416fcd7653cbdba9865f96237fdb",
+   "version": "6be0a477b2"
   }
  ],
  "relativity/올드스쿨과-뉴스쿨의-상대성-연구-자료": [
