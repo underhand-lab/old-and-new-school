@@ -12,10 +12,11 @@
   - 같은 선수가 한 해 두 팀에서 던졌으면 이닝·등판을 합친다(KBO는 player_id, MLB는 playerID).
 - 팀당 경기 수: 2001~2026은 경기 결과 파일(KBO_GAMES)에서 세고, 그 이전은 리그 일정(SCHED)이다.
   일정에서 승수 합을 뺀 값(무승부와 취소 경기)이 0 이상인지 확인한다.
+두 리그의 연도별 지표는 data/pitching-eras-yearly.csv로 저장한다(역사 문서의 그림과 기준 슬라이더가 읽는다).
 사용: python kbo-pitching-eras.py"""
 import glob
 import numpy as np, pandas as pd
-from paths import WORK, LAHMAN, KBO_GAMES
+from paths import DATA, WORK, LAHMAN, KBO_GAMES
 
 SCHED = {1982: 80, 1983: 100, 1984: 100, 1985: 110, 1986: 108, 1987: 108, 1988: 108, 1989: 120, 1990: 120,
          **{y: 126 for y in range(1991, 1999)}, 1999: 132, 2000: 133}
@@ -67,6 +68,9 @@ for y in range(1901, 2022):
     m = metrics(by.IPouts / 3, by.G, p.CG.sum(), team_games, n_teams, team_games / n_teams)
     rows.append(dict(league='MLB', year=y, teams=n_teams, sched=team_games / n_teams, **m))
 M = pd.DataFrame(rows)
+
+pd.concat([K, M])[['league', 'year', 'teams', 'sched'] + ['cg_rate', 'pitchers_per_game', 'heavy', 'rel_heavy', 'swing_heavy', 'top_ip_per_sched']] \
+    .round(4).to_csv(DATA / 'pitching-eras-yearly.csv', index=False)
 
 cols = ['cg_rate', 'pitchers_per_game', 'heavy', 'rel_heavy', 'swing_heavy', 'top_ip_per_sched']
 pd.set_option('display.width', 200)

@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+DATA = HERE.parent / 'data'  # 공개하는 결과 표
 WORK = Path(os.environ.get('ANALYSIS_WORK', HERE / 'work'))  # 내려받은 원본
 
 KBO_GAMES = WORK / 'kbo-regular-season-games-2001-2026.csv'
