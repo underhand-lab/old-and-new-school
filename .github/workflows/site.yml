@@ -1,4 +1,4 @@
-# 문서 사이트: 빌드와 배포는 Easy-H/research-site가 맡는다.
+# 문서 사이트: 빌드와 배포는 Easy-H/research-site-kit이 맡는다.
 name: 문서 사이트
 on:
   push:
@@ -13,4 +13,6 @@ concurrency:
   cancel-in-progress: true
 jobs:
   site:
-    uses: Easy-H/research-site/.github/workflows/build.yml@main
+    uses: Easy-H/research-site-kit/.github/workflows/build.yml@main
+    with:
+      feedback_endpoint: https://research-site-relay.revulet.workers.dev
