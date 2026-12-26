@@ -9,7 +9,7 @@
       "field": "year",
       "type": "quantitative",
       "title": "시즌",
-      "scale": {"zero": false, "nice": false, "padding": 12},
+      "scale": {"domain": [1899, 2028], "nice": false},
       "axis": {"format": "d", "tickCount": 7}
     },
     "y": {
@@ -38,8 +38,18 @@
         "color": null
       }
     },
-    {"mark": {"type": "line", "strokeWidth": 2}},
     {
+      "params": [{
+        "name": "shown",
+        "select": {"type": "point", "fields": ["league"], "toggle": "true", "clear": false},
+        "bind": {"legend": "click[event.item && event.item.datum && (event.item.datum.value == 'MLB' || event.item.datum.value == 'KBO')]"},
+        "value": [{"league": "MLB"}, {"league": "KBO"}]
+      }],
+      "transform": [{"filter": {"param": "shown", "empty": false}}],
+      "mark": {"type": "line", "strokeWidth": 2}
+    },
+    {
+      "transform": [{"filter": {"param": "shown", "empty": false}}],
       "mark": {"type": "point", "size": 120, "opacity": 0},
       "encoding": {
         "tooltip": [
@@ -51,6 +61,7 @@
     },
     {
       "transform": [
+        {"filter": {"param": "shown", "empty": false}},
         {"calculate": "[20, 5]", "as": "th"},
         {"flatten": ["th"]},
         {"calculate": "datum.rate >= datum.th ? datum.year : 0", "as": "above"},

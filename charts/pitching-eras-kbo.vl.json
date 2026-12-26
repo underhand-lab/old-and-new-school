@@ -26,15 +26,23 @@
     {
       "transform": [
         {"filter": "datum.cg_rate >= 0.2"},
-        {"calculate": "'선발 중심(완투율 20% 이상)'", "as": "era"}
+        {"calculate": "'선발 중심(완투율 20% 이상)'", "as": "era"},
+        {"filter": {"param": "shownEras", "empty": false}}
       ],
+      "params": [{
+        "name": "shownEras",
+        "select": {"type": "point", "fields": ["era"], "toggle": "true", "clear": false},
+        "bind": {"legend": "click[event.item && event.item.datum && (event.item.datum.value == '선발 중심(완투율 20% 이상)' || event.item.datum.value == '구원 혹사(구원형 고이닝 3명 이상)')]"},
+        "value": [{"era": "선발 중심(완투율 20% 이상)"}, {"era": "구원 혹사(구원형 고이닝 3명 이상)"}]
+      }],
       "mark": {"type": "rect", "opacity": 0.18},
       "encoding": {"x": {"field": "from"}, "x2": {"field": "to"}, "y": null, "fill": {"field": "era"}}
     },
     {
       "transform": [
         {"filter": "datum.rel_heavy >= 3"},
-        {"calculate": "'구원 혹사(구원형 고이닝 3명 이상)'", "as": "era"}
+        {"calculate": "'구원 혹사(구원형 고이닝 3명 이상)'", "as": "era"},
+        {"filter": {"param": "shownEras", "empty": false}}
       ],
       "mark": {"type": "rect", "opacity": 0.3},
       "encoding": {
@@ -64,8 +72,15 @@
     {
       "transform": [
         {"fold": ["rel_heavy", "swing_heavy"], "as": ["key", "n"]},
-        {"calculate": "datum.key == 'rel_heavy' ? '구원형 고이닝' : '겸업 고이닝'", "as": "kind"}
+        {"calculate": "datum.key == 'rel_heavy' ? '구원형 고이닝' : '겸업 고이닝'", "as": "kind"},
+        {"filter": {"param": "shownLines", "empty": false}}
       ],
+      "params": [{
+        "name": "shownLines",
+        "select": {"type": "point", "fields": ["kind"], "toggle": "true", "clear": false},
+        "bind": {"legend": "click[event.item && event.item.datum && (event.item.datum.value == '구원형 고이닝' || event.item.datum.value == '겸업 고이닝')]"},
+        "value": [{"kind": "구원형 고이닝"}, {"kind": "겸업 고이닝"}]
+      }],
       "mark": {"type": "line", "strokeWidth": 2},
       "encoding": {
         "x": {"field": "year"},
