@@ -1,0 +1,27 @@
+# 문서 사이트 설정. Easy-H/research-site 빌더가 읽고, 사이트에는 올라가지 않는다.
+# 주석(#)으로 막아 둔 항목은 기본값을 쓴다. 쓰려면 # 을 지우고 값을 바꾼다.
+# 모르는 항목이나 없는 문서를 적으면 빌드가 실패하니, 바꾼 뒤 Actions 결과를 확인한다.
+
+# 사이트 이름. 없으면 README.md의 첫 제목
+title: 올드스쿨과 뉴스쿨
+
+# 첫 화면으로 쓸 문서. 없으면 README.md
+# home: relativity/올드스쿨과-뉴스쿨의-상대성.md
+
+# 모든 페이지 아래에 붙는 문구(Markdown)
+footer: underhand-lab [홈페이지](https://underhand-lab.github.io)
+
+# theme:
+#   accent: "#3949ab"        # 강조색(링크, 버튼, 현재 위치)
+#   accent_dark: "#8c9eff"   # 어두운 테마의 강조색. 없으면 accent
+#   font: sans               # sans | serif(본문 명조체)
+#   content_width: 50rem     # 본문 폭
+#   default: auto            # auto(기기 설정) | light | dark
+#   animation: true          # false면 애니메이션을 끈다
+
+nav:
+  # hide: [README.md]        # 목차에서 뺄 문서(페이지는 그대로 만든다)
+  folders:                   # README 없는 폴더의 표시 이름
+    relativity: 상대성
+    history: 역사
+  order: [relativity, history]  # 폴더 순서. 적지 않은 폴더는 뒤에 이름순

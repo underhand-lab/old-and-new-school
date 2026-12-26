@@ -2,6 +2,11 @@
 
 야구에서 "올드스쿨"이라는 평가가 한국과 미국, 그리고 시대에 따라 무엇을 가리키는지 탐구한다.
 
+## 웹에서 보기
+
+- 문서 사이트: https://underhand-lab.github.io/old-and-new-school/
+- `main`에 push하면 [research-site](https://github.com/Easy-H/research-site)가 사이트를 다시 만든다. 목차는 폴더 구조와 문서 제목(H1)으로 자동으로 만들어진다. 사이트 설정은 `configure.yaml`에 있다.
+
 ## 기록
 
 - [올드스쿨과 뉴스쿨의 상대성](relativity/올드스쿨과-뉴스쿨의-상대성.md): 왜 한국에서는 핵심 불펜에 부담을 몰아주는 운용이, 미국에서는 선발 중심 운용이 올드스쿨로 보이는가. 왜 데이터를 쓰는 감독도 올드스쿨로 불리는가.

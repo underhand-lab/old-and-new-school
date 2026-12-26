@@ -1,0 +1,16 @@
+# 문서 사이트: 빌드와 배포는 Easy-H/research-site가 맡는다.
+name: 문서 사이트
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  site:
+    uses: Easy-H/research-site/.github/workflows/build.yml@main
