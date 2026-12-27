@@ -1,1 +1,16 @@
 .DS_Store
+
+# 이 PC에만 두는 자료. 저작권이나 이용 약관 때문에 공유하지 않는다
+/_local/
+/analysis/_work
+# 원본이나 중간 산출물이 다른 폴더에 놓여도 올라가지 않게 한다
+kbo-relay*
+kbo-box*
+kbo-pitchers*
+kbo-hitters*
+retrosheet*
+pitching-lines-*
+*-candidates.csv
+*.pkl
+*.csv.gz
+*.tar.gz

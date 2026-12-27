@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """[올드스쿨과 뉴스쿨] 투수 운용 기록 2절(KBO): 1982~2026 시대별 완투율, 등판 투수 수, 고이닝 투수, 구원 혹사.
-입력: KBO 기록실의 시즌·팀별 투수 기록 work/kbo-pitchers/{season}.csv와 경기 결과(원본과 수집 스크립트는 공개하지 않는다). MLB 비교에는 fetch/fetch-lahman.py.
+입력: KBO 기록실의 시즌·팀별 투수 기록 _work/kbo-pitchers/{season}.csv와 경기 결과(원본과 수집 스크립트는 공개하지 않는다). MLB 비교에는 fetch/fetch-lahman.py.
 - KBO 공식 기록에는 선발 등판 수(GS)가 없다. 그래서 MLB(mlb-pitching-eras.py)의 선발·구원 이닝 추정 대신,
   GS 없이 정할 수 있는 지표만 쓰고 MLB(Lahman)에도 같은 정의를 적용해 두 리그를 같은 잣대로 본다.
   - 완투율: 완투 합 / 팀 경기 수 합(= 선발 등판 수).
