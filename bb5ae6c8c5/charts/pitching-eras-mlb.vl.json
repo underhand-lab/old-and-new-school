@@ -1,0 +1,112 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "MLB(1901~2021)의 시즌별 구원형 고이닝(실선)과 겸업 고이닝(점선) 투수 수(10팀당). 완투율 20% 이상인 해와 구원형 고이닝이 3명 이상인 해를 배경색으로 칠했다.",
+  "data": {"url": "../data/pitching-eras-yearly.csv"},
+  "transform": [
+    {"filter": "datum.league == 'MLB'"},
+    {"calculate": "datum.year - 0.5", "as": "from"},
+    {"calculate": "datum.year + 0.5", "as": "to"}
+  ],
+  "height": 220,
+  "encoding": {
+    "x": {
+      "type": "quantitative",
+      "title": "시즌",
+      "scale": {"domain": [1899, 2028], "nice": false},
+      "axis": {"format": "d", "tickCount": 7, "grid": false}
+    },
+    "y": {
+      "type": "quantitative",
+      "title": "10팀당 투수 수",
+      "scale": {"domain": [-1.5, 30], "nice": false},
+      "axis": {"values": [0, 10, 20, 30], "grid": true}
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {"filter": "datum.cg_rate >= 0.2"},
+        {"calculate": "'선발 중심(완투율 20% 이상)'", "as": "era"},
+        {"filter": {"param": "shownEras", "empty": false}}
+      ],
+      "params": [{
+        "name": "shownEras",
+        "select": {"type": "point", "fields": ["era"], "toggle": "true", "clear": false},
+        "bind": {"legend": "click[event.item && event.item.datum && (event.item.datum.value == '선발 중심(완투율 20% 이상)' || event.item.datum.value == '구원 혹사(구원형 고이닝 3명 이상)')]"},
+        "value": [{"era": "선발 중심(완투율 20% 이상)"}, {"era": "구원 혹사(구원형 고이닝 3명 이상)"}]
+      }],
+      "mark": {"type": "rect", "opacity": 0.18},
+      "encoding": {"x": {"field": "from"}, "x2": {"field": "to"}, "y": null, "fill": {"field": "era"}}
+    },
+    {
+      "transform": [
+        {"filter": "datum.rel_heavy >= 3"},
+        {"calculate": "'구원 혹사(구원형 고이닝 3명 이상)'", "as": "era"},
+        {"filter": {"param": "shownEras", "empty": false}}
+      ],
+      "mark": {"type": "rect", "opacity": 0.3},
+      "encoding": {
+        "x": {"field": "from"},
+        "x2": {"field": "to"},
+        "y": null,
+        "fill": {
+          "field": "era",
+          "type": "nominal",
+          "title": null,
+          "scale": {"domain": ["MLB", "KBO", "선발 중심(완투율 20% 이상)", "구원 혹사(구원형 고이닝 3명 이상)"]},
+          "legend": {
+            "values": ["선발 중심(완투율 20% 이상)", "구원 혹사(구원형 고이닝 3명 이상)"],
+            "orient": "bottom",
+            "columns": 1,
+            "symbolType": "square",
+            "symbolOpacity": 0.3,
+            "symbolStrokeWidth": 0
+          }
+        }
+      }
+    },
+    {
+      "mark": {"type": "rule", "strokeDash": [4, 4]},
+      "encoding": {"x": null, "y": {"datum": 3}}
+    },
+    {
+      "transform": [
+        {"fold": ["rel_heavy", "swing_heavy"], "as": ["key", "n"]},
+        {"calculate": "datum.key == 'rel_heavy' ? '구원형 고이닝' : '겸업 고이닝'", "as": "kind"},
+        {"filter": {"param": "shownLines", "empty": false}}
+      ],
+      "params": [{
+        "name": "shownLines",
+        "select": {"type": "point", "fields": ["kind"], "toggle": "true", "clear": false},
+        "bind": {"legend": "click[event.item && event.item.datum && (event.item.datum.value == '구원형 고이닝' || event.item.datum.value == '겸업 고이닝')]"},
+        "value": [{"kind": "구원형 고이닝"}, {"kind": "겸업 고이닝"}]
+      }],
+      "mark": {"type": "line", "strokeWidth": 2},
+      "encoding": {
+        "x": {"field": "year"},
+        "y": {"field": "n"},
+        "color": {"field": "league", "type": "nominal", "scale": {"domain": ["MLB", "KBO"]}, "legend": null},
+        "strokeDash": {
+          "field": "kind",
+          "type": "nominal",
+          "title": null,
+          "scale": {"domain": ["구원형 고이닝", "겸업 고이닝"], "range": [[1, 0], [2, 3]]},
+          "legend": {"orient": "bottom", "columns": 1}
+        }
+      }
+    },
+    {
+      "mark": {"type": "rule", "strokeWidth": 6, "opacity": 0},
+      "encoding": {
+        "x": {"field": "year"},
+        "y": null,
+        "tooltip": [
+          {"field": "year", "title": "시즌"},
+          {"field": "cg_rate", "type": "quantitative", "title": "완투율", "format": ".1%"},
+          {"field": "rel_heavy", "type": "quantitative", "title": "구원형 고이닝", "format": ".1f"},
+          {"field": "swing_heavy", "type": "quantitative", "title": "겸업 고이닝", "format": ".1f"}
+        ]
+      }
+    }
+  ]
+}

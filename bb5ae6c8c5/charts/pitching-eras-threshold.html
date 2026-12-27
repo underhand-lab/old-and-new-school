@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>선발 중심과 구원 혹사의 기준 바꿔 보기</title>
+<style>
+  :root {
+    --fg: #1f2328; --line: #d8dee4; --head: #f6f7f9; --accent: #3949ab;
+    --starter: #00b894; --relief: #f2a600; --both: #6a4ce2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #e6e8ee; --line: #2b313c; --head: #171a22; --accent: #8c9eff;
+      --starter: #00a888; --relief: #d28e05; --both: #9887ef;
+    }
+  }
+  body { margin: 0; color: var(--fg); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  label { display: grid; grid-template-columns: 13rem 1fr 4rem; align-items: center; gap: .75rem; margin: .25rem 0; }
+  input { min-width: 0; accent-color: var(--accent); }
+  #strip { margin: .75rem 0; overflow-x: auto; }
+  #strip figure { margin: 0; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: .9rem; }
+  th, td { padding: .4rem .75rem; border: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th { background: var(--head); }
+  @media (max-width: 30rem) { label { grid-template-columns: 1fr 4rem; } label span:first-child { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<label><span>선발 중심: 완투율 ≥</span><input id="cg" type="range" min="5" max="40" step="1" value="20"><output></output></label>
+<label><span>구원 혹사: 구원형 고이닝 ≥</span><input id="rel" type="range" min="0.5" max="8" step="0.5" value="3"><output></output></label>
+<div id="strip"></div>
+<div class="scroll">
+  <table>
+    <thead><tr><th>기준</th><th>리그</th><th>시즌 수(비중)</th><th>처음~마지막</th><th>가장 긴 연속 구간</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+<script type="module">
+import * as Plot from 'https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.19/+esm'
+
+const LEAGUES = ['MLB', 'KBO']
+const KINDS = ['선발 중심', '구원 혹사', '둘 다', '해당 없음']
+const COLORS = ['var(--starter)', 'var(--relief)', 'var(--both)', 'var(--line)']
+const cg = document.querySelector('#cg'), rel = document.querySelector('#rel')
+
+// 이 CSV에는 따옴표로 감싼 칸이 없다.
+const response = await fetch('../data/pitching-eras-yearly.csv')
+if (!response.ok) throw new Error(`자료를 읽지 못했습니다(${response.status})`)
+const [head, ...lines] = (await response.text()).trim().split(/\r?\n/).map(line => line.split(','))
+const rows = lines.map(line => Object.fromEntries(line.map((v, i) => [head[i], v !== '' && !isNaN(v) ? +v : v])))
+
+function longest(years) {  // 자료가 있는 시즌을 차례로 보며 가장 긴 연속 구간
+  let best = null, start = null, prev = null
+  for (const [y, on] of years) {
+    if (on) { start = prev && prev[1] ? start : y; if (!best || y - start > best[1] - best[0]) best = [start, y] }
+    prev = [y, on]
+  }
+  return best ? `${best[0]}~${best[1]}` : '-'
+}
+
+function draw() {
+  cg.nextElementSibling.textContent = `${cg.value}%`
+  rel.nextElementSibling.textContent = `${rel.value}명`
+  const tagged = rows.map(r => {
+    const a = r.cg_rate * 100 >= +cg.value, b = r.rel_heavy >= +rel.value
+    return { ...r, a, b, kind: a && b ? '둘 다' : a ? '선발 중심' : b ? '구원 혹사' : '해당 없음' }
+  })
+  document.querySelector('#strip').replaceChildren(Plot.plot({
+    height: 120, marginLeft: 44,
+    style: { color: 'var(--fg)', background: 'transparent' },
+    x: { label: '시즌', tickFormat: d => String(d) },
+    y: { domain: LEAGUES, label: null },
+    color: { domain: KINDS, range: COLORS, legend: true },
+    marks: [Plot.rect(tagged, { x1: r => r.year - 0.5, x2: r => r.year + 0.5, y: 'league', fill: 'kind', title: r => `${r.league} ${r.year}: ${r.kind}` })],
+  }))
+  const body = document.querySelector('tbody')
+  body.replaceChildren()
+  for (const [name, key] of [['선발 중심', 'a'], ['구원 혹사', 'b']]) {
+    for (const lg of LEAGUES) {
+      const g = tagged.filter(r => r.league === lg)
+      const on = g.filter(r => r[key])
+      const cells = [name, lg, `${on.length} / ${g.length} (${Math.round(100 * on.length / g.length)}%)`,
+                     on.length ? `${on[0].year}~${on[on.length - 1].year}` : '-', longest(g.map(r => [r.year, r[key]]))]
+      body.insertRow().append(...cells.map(c => Object.assign(document.createElement('td'), { textContent: c })))
+    }
+  }
+}
+
+cg.addEventListener('input', draw)
+rel.addEventListener('input', draw)
+draw()
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "MLB(1901~2021)와 KBO(1982~2026)의 시즌별 완투율. 로그 눈금이며, 완투율이 그 뒤로 다시 20%와 5%를 넘지 않은 첫 해를 점으로 표시했다.",
+  "data": {"url": "../data/pitching-eras-yearly.csv"},
+  "transform": [{"calculate": "datum.cg_rate * 100", "as": "rate"}],
+  "height": 320,
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "title": "시즌",
+      "scale": {"domain": [1899, 2028], "nice": false},
+      "axis": {"format": "d", "tickCount": 7}
+    },
+    "y": {
+      "field": "rate",
+      "type": "quantitative",
+      "title": "완투율(%, 로그 눈금)",
+      "scale": {"type": "log", "domain": [0.3, 100], "nice": false},
+      "axis": {"values": [1, 2, 5, 10, 20, 50, 100], "format": "d"}
+    },
+    "color": {
+      "field": "league",
+      "type": "nominal",
+      "title": null,
+      "scale": {"domain": ["MLB", "KBO"]},
+      "legend": {"orient": "top"}
+    }
+  },
+  "layer": [
+    {
+      "data": {"values": [{"th": 20}, {"th": 5}]},
+      "transform": [],
+      "mark": {"type": "rule", "strokeDash": [4, 4]},
+      "encoding": {
+        "x": null,
+        "y": {"field": "th", "type": "quantitative"},
+        "color": null
+      }
+    },
+    {
+      "params": [{
+        "name": "shown",
+        "select": {"type": "point", "fields": ["league"], "toggle": "true", "clear": false},
+        "bind": {"legend": "click[event.item && event.item.datum && (event.item.datum.value == 'MLB' || event.item.datum.value == 'KBO')]"},
+        "value": [{"league": "MLB"}, {"league": "KBO"}]
+      }],
+      "transform": [{"filter": {"param": "shown", "empty": false}}],
+      "mark": {"type": "line", "strokeWidth": 2}
+    },
+    {
+      "transform": [{"filter": {"param": "shown", "empty": false}}],
+      "mark": {"type": "point", "size": 120, "opacity": 0},
+      "encoding": {
+        "tooltip": [
+          {"field": "league", "title": "리그"},
+          {"field": "year", "title": "시즌"},
+          {"field": "rate", "type": "quantitative", "title": "완투율(%)", "format": ".1f"}
+        ]
+      }
+    },
+    {
+      "transform": [
+        {"filter": {"param": "shown", "empty": false}},
+        {"calculate": "[20, 5]", "as": "th"},
+        {"flatten": ["th"]},
+        {"calculate": "datum.rate >= datum.th ? datum.year : 0", "as": "above"},
+        {"joinaggregate": [{"op": "max", "field": "above", "as": "lastAbove"}], "groupby": ["league", "th"]},
+        {"filter": "datum.year > datum.lastAbove"},
+        {"joinaggregate": [{"op": "min", "field": "year", "as": "first"}], "groupby": ["league", "th"]},
+        {"filter": "datum.year == datum.first"},
+        {"calculate": "datum.league + ' ' + datum.year", "as": "label"}
+      ],
+      "layer": [
+        {
+          "mark": {"type": "point", "filled": true, "size": 70, "opacity": 1},
+          "encoding": {
+            "tooltip": [
+              {"field": "league", "title": "리그"},
+              {"field": "year", "title": "시즌"},
+              {"field": "th", "title": "기준(%)"},
+              {"field": "rate", "type": "quantitative", "title": "완투율(%)", "format": ".1f"}
+            ]
+          }
+        },
+        {
+          "transform": [{"filter": "datum.league == 'MLB'"}],
+          "mark": {"type": "text", "align": "right", "baseline": "top", "dx": -8, "dy": 6},
+          "encoding": {"text": {"field": "label"}, "color": null}
+        },
+        {
+          "transform": [{"filter": "datum.league == 'KBO'"}],
+          "mark": {"type": "text", "align": "left", "baseline": "bottom", "dx": 8, "dy": -12},
+          "encoding": {"text": {"field": "label"}, "color": null}
+        }
+      ]
+    }
+  ]
+}
