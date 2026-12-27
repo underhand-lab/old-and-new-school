@@ -10,6 +10,7 @@
    "commit": "6be0a477b2007dbb919c1dcb270ec8fcb6cb00da",
    "date": "2026-12-27",
    "digest": "415d47858301e7491c1096479c94a3d826a67f35060a34af9c7827ec913e7790",
+   "source": "5cd59920787d271b0db702abc5fc23a9d2a5a1b5fe469cec8ed1d48bd5ea121e",
    "version": "6be0a477b2"
   }
  ],
@@ -24,6 +25,7 @@
    "commit": "6be0a477b2007dbb919c1dcb270ec8fcb6cb00da",
    "date": "2026-12-27",
    "digest": "c53f613487fe0f5ba803befc9ccaff73103073c775d7a2835e4fd5cfbd04de02",
+   "source": "9e5b8ff9c99b81c1e7c2c9cf3aa04621c3258f2f61368a54be39d31fed366429",
    "version": "6be0a477b2"
   }
  ],
@@ -32,6 +34,7 @@
    "commit": "4cf9627af95197f9ac38c16280213d161fbfcd74",
    "date": "2026-12-26",
    "digest": "014f35869723042554fa6eb2ea4c831916095b5fafa8e75fa8f7d71ee8714b71",
+   "source": "2b3c256b8507a155ca0f253062b41d846676f68f6e468df6d3ce23e9b6d12401",
    "version": "4cf9627af9"
   }
  ],
@@ -64,6 +67,7 @@
    "commit": "da69da30669771603feddefe631917f627a24d5d",
    "date": "2026-12-27",
    "digest": "a4c7e8339e153e6c523a07759d8dc43accef6d11cf5a05d81b4d8eff2efd9aa4",
+   "source": "5b97cae2059c2726b17274e96de6b76847060e4c0b4e608fe15633c2d3849e70",
    "version": "da69da3066"
   }
  ],
@@ -72,6 +76,7 @@
    "commit": "4cf9627af95197f9ac38c16280213d161fbfcd74",
    "date": "2026-12-26",
    "digest": "2478557297216c0da68a9baddb1f8bac6950e5884bac22a15807e2791ed99f36",
+   "source": "390f1c5d844cf41a8dc7d426080e8237b2a99a946a3635b218f8588a16fcd7f4",
    "version": "4cf9627af9"
   }
  ],
@@ -86,6 +91,7 @@
    "commit": "6be0a477b2007dbb919c1dcb270ec8fcb6cb00da",
    "date": "2026-12-27",
    "digest": "e14e918b0cbb5b7f5ca72a323d891475d05aefa0efe6a407b53c2756ae909cd2",
+   "source": "2ed64a4529b031f305a7168e81d78c2298d4dbd0ba6be2fef85714a818cdaad4",
    "version": "6be0a477b2"
   }
  ],
@@ -100,6 +106,7 @@
    "commit": "6be0a477b2007dbb919c1dcb270ec8fcb6cb00da",
    "date": "2026-12-27",
    "digest": "835a41c1c07f3755d8b0a6f28ec4e842a07accee32b1dd61d1039bddf98c0910",
+   "source": "8eb419f5e51109cf581e0cd75b2580e083611d91716eb49d280d2604181eef20",
    "version": "6be0a477b2"
   }
  ],
@@ -114,6 +121,7 @@
    "commit": "6be0a477b2007dbb919c1dcb270ec8fcb6cb00da",
    "date": "2026-12-27",
    "digest": "e2461c955245a3cada9f46c724c7d9fc8a6c798c8bcfdfc0962c4ed4f5ff029d",
+   "source": "7f6752b79ec16de099f1889d0f8052a21af5224a10e8a850f676ac7416c1d192",
    "version": "6be0a477b2"
   }
  ],
@@ -128,6 +136,7 @@
    "commit": "6be0a477b2007dbb919c1dcb270ec8fcb6cb00da",
    "date": "2026-12-27",
    "digest": "7bc0a8d1a4b30a4ed2940949d6256210fa56416fcd7653cbdba9865f96237fdb",
+   "source": "fb1d13d082cdcb83022542329e4a3b64280a8f50de3a4b0868d187da7806ceb1",
    "version": "6be0a477b2"
   }
  ],
@@ -136,6 +145,7 @@
    "commit": "4cf9627af95197f9ac38c16280213d161fbfcd74",
    "date": "2026-12-26",
    "digest": "9578b168630a0fd5d9564e3596d07875fd4b6494e85d1d3c62cdf587be98664a",
+   "source": "f7bf0fbce43aff2c39640cbd4f5159c98928c709c9a971bdee23fed37a5e342b",
    "version": "4cf9627af9"
   }
  ]
