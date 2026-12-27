@@ -21,8 +21,8 @@
 
 ## 데이터
 
-- [data/sample-kr.csv](data/sample-kr.csv), [data/sample-us.csv](data/sample-us.csv): 담론 표집 6-3절의 한국 19건(K01\~K19)과 미국 20건(U01\~U20) 표본과 코딩 결과
-- [data/pitching-eras-yearly.csv](data/pitching-eras-yearly.csv): 투수 운용 기록 6-5절의 연도별 지표(KBO 1982\~2026, MLB 1901\~2021, 같은 정의). `analysis/kbo-pitching-eras.py`가 만든다
+- [data/sample-kr.csv](data/sample-kr.csv), [data/sample-us.csv](data/sample-us.csv): 담론 표집 3절의 한국 19건(K01\~K19)과 미국 20건(U01\~U20) 표본과 코딩 결과
+- [data/pitching-eras-yearly.csv](data/pitching-eras-yearly.csv): 투수 운용 기록 2절의 연도별 지표(KBO 1982\~2026, MLB 1901\~2021, 같은 정의). `analysis/kbo-pitching-eras.py`가 만든다
   - 표집 정보: 사건, 검색어·검색 순위(한국), 연도, 5년 구간, URL, 제목, 매체, 날짜
   - 코딩 결과: 자료(`source`), 대상과 나이(`target`), 꼬리표 방향(`tag_direction`), 근거 차원(`dimensions`). 담론 표집 문서의 코딩표와 같다.
   - 기사 본문 발췌와 검색 결과 요약문은 뺐다. 기사 원문은 URL로 확인한다.

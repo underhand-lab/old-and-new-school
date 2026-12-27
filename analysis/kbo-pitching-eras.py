@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""[올드스쿨과 뉴스쿨] 6-4절 투수 운용 기록 C의 KBO 쪽: 1982~2026 시대별 완투율, 등판 투수 수, 고이닝 투수, 구원 혹사.
+"""[올드스쿨과 뉴스쿨] 투수 운용 기록 2절(KBO): 1982~2026 시대별 완투율, 등판 투수 수, 고이닝 투수, 구원 혹사.
 입력: KBO 기록실의 시즌·팀별 투수 기록 work/kbo-pitchers/{season}.csv와 경기 결과(원본과 수집 스크립트는 공개하지 않는다). MLB 비교에는 fetch/fetch-lahman.py.
 - KBO 공식 기록에는 선발 등판 수(GS)가 없다. 그래서 MLB(mlb-pitching-eras.py)의 선발·구원 이닝 추정 대신,
   GS 없이 정할 수 있는 지표만 쓰고 MLB(Lahman)에도 같은 정의를 적용해 두 리그를 같은 잣대로 본다.
@@ -95,7 +95,7 @@ print('\n[3] MLB 같은 정의, 5년 구간 평균(1918·1981·1994·1995·2020 
 mb = blocks(M, [(y, y + 4) for y in range(1901, 2021, 5)])
 print(mb.round(3).to_string(index=False))
 
-print('\n[4] 사전 선정 시즌(6-4절과 같은 해)')
+print('\n[4] 사전 선정 시즌(투수 운용 기록 1절과 같은 해)')
 print(pd.concat([K[K.year.isin([1986, 1988, 1996, 1998, 2006, 2008, 2016, 2018])],
                  M[M.year.isin([1986, 1988, 1996, 1998, 2006, 2008, 2016, 2018])]])[['league', 'year'] + cols].round(3).to_string(index=False))
 
