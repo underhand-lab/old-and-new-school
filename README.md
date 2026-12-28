@@ -5,7 +5,7 @@
 ## 웹에서 보기
 
 - 문서 사이트: https://underhand-lab.github.io/old-and-new-school/
-- `main`에 push하면 [research-site](https://github.com/Easy-H/research-site)가 사이트를 다시 만든다. 목차는 폴더 구조와 문서 제목(H1)으로 자동으로 만들어진다. 사이트 설정은 `configure.yaml`에 있다.
+- `main`에 push하면 [docvenance](https://github.com/Easy-H/docvenance)가 사이트를 다시 만든다. 목차는 폴더 구조와 문서 제목(H1)으로 자동으로 만들어진다. 사이트 설정은 `configure.yaml`에 있다.
 
 ## 기록
 
