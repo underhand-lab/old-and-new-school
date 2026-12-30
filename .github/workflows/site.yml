@@ -1,4 +1,4 @@
-# 문서 사이트: 빌드와 배포는 Easy-H/docvenance가 맡는다.
+# 문서 사이트: 빌드와 배포는 chess-freak/outpost가 맡는다.
 name: 문서 사이트
 on:
   push:
@@ -14,6 +14,6 @@ concurrency:
   queue: max
 jobs:
   site:
-    uses: Easy-H/docvenance/.github/workflows/build.yml@v2
+    uses: chess-freak/outpost/.github/workflows/build.yml@v2
     with:
       feedback_endpoint: https://research-site-relay.revulet.workers.dev
