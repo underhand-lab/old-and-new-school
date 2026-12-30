@@ -14,6 +14,7 @@ concurrency:
   queue: max
 jobs:
   site:
-    uses: chess-freak/outpost/.github/workflows/build.yml@v2
+    uses: chess-freak/outpost/.github/workflows/build.yml@main
     with:
+      site_ref: main
       feedback_endpoint: https://research-site-relay.revulet.workers.dev
